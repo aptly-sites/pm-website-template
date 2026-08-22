@@ -15,7 +15,13 @@ export const site = {
   // Company logo — set to /images/logo.png (or .jpg/.svg) once deployed, or leave empty to show text name
   logoPath: "/images/logo.png",
 
-  // Rental search widget — set to your Aptly listings portal URL, or leave empty to hide the tab
+  // Aptly company ID — used at build time to fetch this company's public listings
+  // feed (https://app.getaptly.com/api/portal/listings/:companyId) and generate a
+  // real static page per rental. Required for the /rentals pages to show listings.
+  companyId: "grWTDBRgQ4gjJXBa3",
+
+  // Aptly portal search page — shown as the tour/apply fallback link whenever a
+  // listing's own feed record doesn't include a direct tour or application URL.
   listingsWidgetUrl: "https://portal.getaptly.com/search/grWTDBRgQ4gjJXBa3",
 
   // Branding — swap these hex codes or use Tailwind color names
