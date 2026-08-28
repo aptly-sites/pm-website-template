@@ -32,6 +32,8 @@ export const site = {
     surface: "#ffffff",     // card background
     ink: "#161b26",         // body text
     muted: "#7a8395",       // secondary text
+    accent: "#b7a064",      // secondary accent — kicker labels, listing-page CTAs (tour/apply)
+    accentInk: "#142337",   // text color used on top of the accent color
   },
 
   // Navigation links
@@ -154,4 +156,22 @@ export const site = {
     instagram: "",
     linkedin: "",
   },
+
+  // Service area guide pages — one per city/area you want a dedicated /areas/<slug> page for.
+  // Leave empty to skip service area pages entirely (the /areas index and nav link only show
+  // up once this has at least one entry). Ask the Designer chat to add one, e.g. "add a
+  // service area page for Round Rock" — it knows this shape.
+  areas: [] as Array<{
+    slug: string;
+    name: string;
+    lat: number;
+    lon: number;
+    population?: string;
+    district?: string;
+    access?: string;
+    overview: string;
+    neighborhoods: { title: string; description: string }[];
+    attractions: { title: string; description: string; url?: string }[];
+    tips: string[];
+  }>,
 };
