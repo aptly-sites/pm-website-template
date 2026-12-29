@@ -1,5 +1,6 @@
 ---
 import { site } from '../config';
+import { getReviews, hasReviews } from '../lib/testimonials';
 
 interface Props {
   // Set to false on any page that isn't "/" — rewrites "#section" nav links to
@@ -12,6 +13,9 @@ interface Props {
 const { homepage = true, activeHref = '' } = Astro.props;
 const linkHref = (href: string) => (!homepage && href.startsWith('#') ? `/${href}` : href);
 const ctaHref = homepage ? site.hero.ctaHref : '/#contact';
+// The homepage leaves the section out when it has nothing to show: drop its link too.
+const showReviews = hasReviews(await getReviews());
+const navLinks = site.nav.filter(link => showReviews || link.href !== '#testimonials');
 ---
 
 <nav class="nav" id="nav">
@@ -23,7 +27,7 @@ const ctaHref = homepage ? site.hero.ctaHref : '/#contact';
       }
     </a>
     <div style="display:flex;align-items:center;gap:32px;" class="nav-links">
-      {site.nav.map(link => (
+      {navLinks.map(link => (
         <a
           href={linkHref(link.href)}
           class="nav-link"
@@ -41,7 +45,7 @@ const ctaHref = homepage ? site.hero.ctaHref : '/#contact';
     </button>
   </div>
   <div id="mobile-menu" style="display:none;padding:16px 24px 20px;border-top:1px solid #edf0f5;">
-    {site.nav.map(link => (
+    {navLinks.map(link => (
       <a href={linkHref(link.href)} class="nav-link" style="display:block;padding:10px 0;">{link.label}</a>
     ))}
     <a href={ctaHref} class="btn-primary" style="margin-top:12px;width:100%;justify-content:center;">
