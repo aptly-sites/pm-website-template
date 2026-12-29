@@ -22,6 +22,14 @@ needed to pick up newly listed or removed rentals — they don't update live.
 
 Shared helpers for fetching/formatting listings live in `src/lib/listings.ts`.
 
+## Testimonials and Google rating
+
+The homepage shows the testimonials a company published in Aptly Reviews, and its Google
+rating, once they are switched on in Aptly (**Reviews → Wall & widgets**). Like the listings,
+they are fetched **at build time** for the `companyId` in `src/config.ts`. While none is
+published, the `testimonials` in `src/config.ts` show instead; with nothing to show, the
+section and its nav link are left out. The code is in `src/lib/testimonials.ts`.
+
 ## Local development
 
 ```bash

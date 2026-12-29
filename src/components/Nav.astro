@@ -1,6 +1,6 @@
 ---
 import { site } from '../config';
-import { getGoogleRating, getTestimonials } from '../lib/testimonials';
+import { getReviews, hasReviews } from '../lib/testimonials';
 
 interface Props {
   // Set to false on any page that isn't "/" — rewrites "#section" nav links to
@@ -13,9 +13,9 @@ interface Props {
 const { homepage = true, activeHref = '' } = Astro.props;
 const linkHref = (href: string) => (!homepage && href.startsWith('#') ? `/${href}` : href);
 const ctaHref = homepage ? site.hero.ctaHref : '/#contact';
-// No testimonials and no rating means no section to jump to: drop its link.
-const hasTestimonials = (await getTestimonials()).length > 0 || !!(await getGoogleRating());
-const navLinks = site.nav.filter(link => hasTestimonials || link.href !== '#testimonials');
+// The homepage leaves the section out when it has nothing to show: drop its link too.
+const showReviews = hasReviews(await getReviews());
+const navLinks = site.nav.filter(link => showReviews || link.href !== '#testimonials');
 ---
 
 <nav class="nav" id="nav">
